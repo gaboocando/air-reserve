@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Sobre Nosotros | Air Reserve">
+  <Navbar />
+  <main class="pt-20 pb-12 min-h-screen bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-6">Sobre Nosotros</h1>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8 space-y-4">
+        <p class="text-slate-600 leading-relaxed">
+          <strong class="text-primary">Air Reserve</strong> es la plataforma líder en Venezuela para la comparación y reserva de vuelos con aerolíneas nacionales. Nuestro objetivo es ofrecerte la mejor experiencia al buscar vuelos al mejor precio.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Trabajamos con las principales aerolíneas venezolanas como <strong>Conviasa</strong>, <strong>Avior</strong> y <strong>LASER Airlines</strong> para traerte las mejores tarifas y ofertas disponibles en el mercado.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Fundada en 2024, Air Reserve nació con la misión de simplificar la búsqueda de vuelos en Venezuela, permitiéndote comparar precios de múltiples aerolíneas en un solo lugar.
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

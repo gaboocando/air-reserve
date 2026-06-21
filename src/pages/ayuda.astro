@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const faqs = [
+  { q: '¿Cómo busco vuelos?', a: 'Ingresa tu ciudad de origen, destino, fechas y número de pasajeros en el buscador principal. Haz clic en "BUSCAR" y te mostraremos todas las opciones disponibles.' },
+  { q: '¿Puedo cancelar mi reserva?', a: 'Sí, todas las reservas pueden cancelarse gratuitamente hasta 24 horas antes del vuelo. Después de ese plazo, pueden aplicar cargos según la aerolínea.' },
+  { q: '¿Qué aerolíneas están disponibles?', a: 'Actualmente trabajamos con Conviasa, Avior Airlines y LASER Airlines, las principales aerolíneas nacionales de Venezuela.' },
+  { q: '¿Los precios incluyen impuestos?', a: 'Los precios mostrados en los resultados de búsqueda son tarifas base. Los impuestos y tasas aeroportuarias se detallan en el resumen al momento de reservar.' },
+  { q: '¿Puedo pagar en bolívares?', a: 'Sí, todos los precios están en Bolívares (Bs.). Aceptamos múltiples métodos de pago.' },
+  { q: '¿Cómo contacto a soporte?', a: 'Puedes contactarnos por correo a soporte@airreserve.com o por teléfono al +58 212 555 0000. Nuestro equipo está disponible 24/7.' },
+];
+---
+
+<Layout title="Ayuda | Air Reserve">
+  <Navbar />
+  <main class="pt-20 pb-12 min-h-screen bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Centro de Ayuda</h1>
+      <p class="text-slate-500 mb-8">Preguntas frecuentes y soporte</p>
+
+      <div class="space-y-3">
+        {faqs.map((faq, i) => (
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <button 
+              class="faq-toggle w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+              data-index={i}
+            >
+              <span class="font-semibold text-slate-800 text-sm pr-4">{faq.q}</span>
+              <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-5 pb-5">
+              <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const chevron = btn.querySelector('.faq-chevron');
+      const isOpen = !answer?.classList.contains('hidden');
+      
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+      document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('rotate-180'));
+      
+      // Toggle current
+      if (!isOpen) {
+        answer?.classList.remove('hidden');
+        chevron?.classList.add('rotate-180');
+      }
+    });
+  });
+</script>

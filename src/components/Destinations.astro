@@ -1,0 +1,153 @@
+---
+import DestinationCard from './DestinationCard.astro';
+
+const popularDestinations = [
+  { name: 'Margarita', image: '/images/margarita.png', price: '4,200', airline: 'Conviasa', destinationCode: 'PMV' },
+  { name: 'Los Roques', image: '/images/los-roques.png', price: '4,800', airline: 'Avior', destinationCode: 'LRQ' },
+  { name: 'Canaima', image: '/images/canaima.png', price: '5,000', airline: 'LASER', destinationCode: 'CAJ' },
+];
+
+const nationalDestinations = [
+  { name: 'Maracaibo', image: '/images/maracaibo.png', price: '2,900', airline: 'LASER', destinationCode: 'MAR' },
+  { name: 'Valencia', image: '/images/valencia.png', price: '1,650', airline: 'Conviasa', destinationCode: 'VLN' },
+  { name: 'Puerto Ordaz', image: '/images/puerto-ordaz.png', price: '2,600', airline: 'Avior', destinationCode: 'PZO' },
+];
+---
+
+<!-- Popular Destinations -->
+<section id="popular-destinations" class="py-12 lg:py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mb-2">
+        Destinos Populares desde Caracas
+      </h2>
+      <p class="text-slate-500 text-sm">Vuelos destinos populares desde Caracas</p>
+    </div>
+
+    <!-- Desktop Grid -->
+    <div class="hidden md:grid md:grid-cols-3 gap-6">
+      {popularDestinations.map(dest => (
+        <DestinationCard {...dest} />
+      ))}
+    </div>
+
+    <!-- Mobile Horizontal Scroll -->
+    <div class="md:hidden flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-4 px-4 snap-x snap-mandatory">
+      {popularDestinations.map(dest => (
+        <div class="min-w-[260px] snap-start">
+          <DestinationCard {...dest} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- National Destinations -->
+<section id="national-destinations" class="py-12 lg:py-16 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mb-2">
+        Más Destinos desde Caracas
+      </h2>
+      <p class="text-slate-500 text-sm">Conecta con las principales ciudades de Venezuela</p>
+    </div>
+
+    <!-- Desktop Grid -->
+    <div class="hidden md:grid md:grid-cols-3 gap-6">
+      {nationalDestinations.map(dest => (
+        <DestinationCard {...dest} />
+      ))}
+    </div>
+
+    <!-- Mobile Horizontal Scroll -->
+    <div class="md:hidden flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-4 px-4 snap-x snap-mandatory">
+      {nationalDestinations.map(dest => (
+        <div class="min-w-[260px] snap-start">
+          <DestinationCard {...dest} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Offers of the Month -->
+<section id="monthly-offers" class="py-12 lg:py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl lg:text-3xl font-bold text-slate-800">
+        Ofertas del Mes
+      </h2>
+      <a href="/resultados?origen=CCS&destino=PMV&tipo=roundtrip&pasajeros=1" class="flex items-center gap-1 text-primary font-semibold text-sm hover:text-primary-dark transition-colors group">
+        Ver más
+        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Offer 1 -->
+      <a href="/resultados?origen=CCS&destino=PMV&tipo=roundtrip&pasajeros=1" class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block">
+        <div class="absolute top-3 left-3 z-10 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+          -30% OFF
+        </div>
+        <div class="h-44 overflow-hidden">
+          <img src="/images/margarita.png" alt="Oferta Margarita" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-slate-800 mb-1">Margarita - Oferta Especial</h3>
+          <p class="text-xs text-slate-500 mb-2">Vuelo ida y vuelta · Conviasa</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 line-through">Bs. 6,400</span>
+              <span class="text-lg font-extrabold text-primary ml-1">Bs. 4,500</span>
+            </div>
+            <span class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold text-xs rounded-xl">Ver</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Offer 2 -->
+      <a href="/resultados?origen=CCS&destino=LRQ&tipo=roundtrip&pasajeros=1" class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block">
+        <div class="absolute top-3 left-3 z-10 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+          -25% OFF
+        </div>
+        <div class="h-44 overflow-hidden">
+          <img src="/images/los-roques.png" alt="Oferta Los Roques" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-slate-800 mb-1">Los Roques - Paraíso Caribeño</h3>
+          <p class="text-xs text-slate-500 mb-2">Vuelo ida y vuelta · Avior</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 line-through">Bs. 6,700</span>
+              <span class="text-lg font-extrabold text-primary ml-1">Bs. 5,000</span>
+            </div>
+            <span class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold text-xs rounded-xl">Ver</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Offer 3 -->
+      <a href="/resultados?origen=CCS&destino=CAJ&tipo=roundtrip&pasajeros=1" class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 block sm:col-span-2 lg:col-span-1">
+        <div class="absolute top-3 left-3 z-10 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+          -20% OFF
+        </div>
+        <div class="h-44 overflow-hidden">
+          <img src="/images/canaima.png" alt="Oferta Canaima" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-slate-800 mb-1">Canaima - Aventura Natural</h3>
+          <p class="text-xs text-slate-500 mb-2">Vuelo ida y vuelta · LASER</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 line-through">Bs. 6,250</span>
+              <span class="text-lg font-extrabold text-primary ml-1">Bs. 5,000</span>
+            </div>
+            <span class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold text-xs rounded-xl">Ver</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+// Why Air Reserve section
+const features = [
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>`,
+    title: 'Búsqueda rápida',
+    description: 'Compara cientos de opciones y encuentra las mejores tarifas en minutos.'
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+      <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>`,
+    title: 'Precios',
+    description: 'Conoce y descubre los precios más competitivos del mercado.'
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+      <path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>`,
+    title: 'Soporte',
+    description: 'Seleccione nuestros expertos con asistencia 24/7 en tu viaje.'
+  }
+];
+---
+
+<section id="why-air-reserve" class="py-14 lg:py-20 bg-gradient-to-br from-slate-50 via-white to-cyan-50/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mb-3">
+        Por qué <span class="text-primary">Air Reserve</span>
+      </h2>
+      <p class="text-slate-500 max-w-xl mx-auto text-sm">
+        La mejor plataforma para encontrar vuelos al mejor precio desde Venezuela
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      {features.map((feature, i) => (
+        <div class="group text-center p-6 lg:p-8 bg-white rounded-2xl shadow-sm hover:shadow-lg border border-slate-100 hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1">
+          <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-primary/10 to-cyan-100 flex items-center justify-center text-primary group-hover:from-primary group-hover:to-primary-dark group-hover:text-white transition-all duration-300">
+            <Fragment set:html={feature.icon} />
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2">{feature.title}</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

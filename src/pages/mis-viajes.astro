@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Mis Viajes | Air Reserve">
+  <Navbar />
+  <main class="pt-20 pb-12 min-h-screen bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Mis Viajes</h1>
+      <p class="text-slate-500 mb-8">Aquí aparecerán tus vuelos reservados</p>
+
+      <!-- Empty State -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-12 text-center">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-primary/10 to-cyan-50 flex items-center justify-center">
+          <svg class="w-10 h-10 text-primary/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-700 mb-2">No tienes viajes aún</h2>
+        <p class="text-sm text-slate-500 mb-6">Cuando reserves un vuelo, aparecerá aquí para que lo tengas siempre a mano.</p>
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          Buscar Vuelos
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
